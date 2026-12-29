@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["KQH6R2WN27.app.etchedscripture.etched"],
+        "components": [{ "/": "/share" }, { "/": "/share/" }]
+      }
+    ]
+  }
+}

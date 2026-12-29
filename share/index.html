@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Add me on Etched</title>
+    <meta name="description" content="Memorize Scripture together, a few minutes a day." />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content="Add me on Etched" />
+    <meta property="og:description" content="Memorize Scripture together, a few minutes a day." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Etched" />
+    <meta property="og:image" content="https://etchedscripture.app/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="/"><img src="/icon.png" alt="" />Etched</a>
+        <nav><a href="/privacy/">Privacy</a><a href="mailto:support@etchedscripture.app">Support</a></nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <img class="app-icon" src="/icon.png" alt="The Etched app icon: a blue heart with lines of text" />
+          <!-- A link with a handle (?u=) fills these in; anything else keeps this text. -->
+          <h1 id="title">Open this link in Etched.</h1>
+          <p class="lede" id="lede">Etched helps you memorize Bible verses a few minutes a day, with friends to keep you going.</p>
+          <div class="actions">
+            <a class="button" id="open" href="etched://share" hidden>Open in Etched</a>
+            <a class="button secondary" href="mailto:support@etchedscripture.app?subject=Etched%20beta">Join the beta</a>
+          </div>
+          <p class="note">
+            Don't have Etched yet? It's coming soon to iPhone: email us to try it on TestFlight. Once it's installed, come
+            back and tap this link again.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Etched</span>
+        <span><a href="/privacy/">Privacy policy</a> · <a href="mailto:support@etchedscripture.app">support@etchedscripture.app</a></span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // The app's rule for handles (src/lib/social-rules.ts in bible-memory).
+        var handle = (new URLSearchParams(location.search).get('u') || '').trim().replace(/^@+/, '');
+        if (/^[A-Za-z0-9_]{3,20}$/.test(handle)) {
+          document.title = 'Add @' + handle + ' on Etched';
+          document.getElementById('title').textContent = 'Add @' + handle + ' on Etched.';
+          document.getElementById('lede').textContent =
+            'Send a friend request, see each other\'s streaks, and memorize Scripture together.';
+        }
+        // The app reads the same query, and says so if it's a link it doesn't know.
+        var open = document.getElementById('open');
+        if (location.search.length > 1) {
+          open.href = 'etched://share' + location.search;
+          open.hidden = false;
+        }
+      })();
+    </script>
+  </body>
+</html>

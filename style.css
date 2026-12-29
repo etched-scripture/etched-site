@@ -156,6 +156,29 @@ h1 {
   box-shadow: 0 0 0 var(--primary-deep);
 }
 
+.button[hidden] {
+  display: none;
+}
+
+.button.secondary {
+  background: var(--surface);
+  color: var(--primary-ink);
+  border: 2px solid var(--line);
+  padding: 13px 26px;
+  box-shadow: 0 5px 0 var(--line);
+}
+
+.button.secondary:active {
+  box-shadow: 0 0 0 var(--line);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
 .note {
   color: var(--muted);
   font-size: 14px;
