@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.etchedscripture.etched",
+      "sha256_cert_fingerprints": [
+        "03:6D:E1:8B:BD:4D:25:39:6C:8C:1C:7C:0C:11:3B:D4:0B:08:A9:9B:DA:88:97:E8:C4:3A:A2:44:A9:A7:5D:2D"
+      ]
+    }
+  }
+]
